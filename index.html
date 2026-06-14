@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ひだまりカフェ | 広島・一人でゆっくり過ごせるカフェ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --brown-900: #2C1A0E;
+            --brown-700: #5C3D2E;
+            --brown-500: #8B6047;
+            --brown-300: #C4A882;
+            --brown-100: #E8D5BA;
+            --beige-50:  #FAF6F0;
+            --cream:     #FFFDF9;
+            --accent:    #B87351;
+            --accent-hover: #9A5E3D;
+            --shadow:    rgba(44, 26, 14, 0.08);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: var(--cream);
+            color: var(--brown-900);
+            font-weight: 300;
+        }
+
+        /* ===== NAV ===== */
+        .nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            background: rgba(255, 253, 249, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--brown-100);
+            padding: 0 1.5rem;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--brown-700);
+            letter-spacing: 0.12em;
+        }
+
+        .nav-logo small {
+            display: block;
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            color: var(--brown-300);
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 300;
+        }
+
+        .nav-reserve {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.25rem;
+            border-radius: 100px;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 400;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-reserve:hover { background: var(--accent-hover); }
+
+        /* ===== HERO ===== */
+        .hero {
+            margin-top: 60px;
+            min-height: calc(100svh - 60px);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(160deg,
+                #C4A882 0%,
+                #D9C4A5 30%,
+                #E8D5BA 60%,
+                #C8B090 100%
+            );
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.9' numOctaves='5' seed='8'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");
+            background-size: 600px 600px;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom,
+                rgba(255,253,249,0) 40%,
+                rgba(255,253,249,0.5) 100%
+            );
+        }
+
+        .hero-deco {
+            position: absolute;
+            bottom: 10%;
+            right: 5%;
+            font-size: clamp(5rem, 15vw, 10rem);
+            opacity: 0.07;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 2rem 1.5rem;
+            max-width: 640px;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            color: var(--brown-700);
+            margin-bottom: 1.75rem;
+            font-weight: 400;
+        }
+
+        .hero-title {
+            font-family: 'Noto Serif JP', serif;
+            font-weight: 300;
+            color: var(--brown-900);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-title .sub {
+            display: block;
+            font-size: clamp(1rem, 3vw, 1.25rem);
+            color: var(--brown-700);
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-title .main {
+            display: block;
+            font-size: clamp(1.7rem, 5.5vw, 2.75rem);
+        }
+
+        .hero-body {
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+            color: var(--brown-700);
+            margin-bottom: 2.5rem;
+            line-height: 2;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 100px;
+            font-size: 1rem;
+            font-weight: 400;
+            text-decoration: none;
+            letter-spacing: 0.1em;
+            transition: all 0.3s;
+            box-shadow: 0 4px 24px rgba(184, 115, 81, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(184, 115, 81, 0.5);
+        }
+
+        .btn-primary .arrow { transition: transform 0.3s; }
+        .btn-primary:hover .arrow { transform: translateX(4px); }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0.45;
+        }
+
+        .hero-scroll span {
+            font-size: 0.6rem;
+            letter-spacing: 0.25em;
+            color: var(--brown-700);
+        }
+
+        .scroll-bar {
+            width: 1px;
+            height: 44px;
+            background: linear-gradient(to bottom, var(--brown-500), transparent);
+            animation: scrollAnim 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollAnim {
+            0%   { opacity: 1; transform: scaleY(0); transform-origin: top; }
+            45%  { opacity: 1; transform: scaleY(1); transform-origin: top; }
+            55%  { opacity: 1; transform: scaleY(1); transform-origin: bottom; }
+            100% { opacity: 0; transform: scaleY(0); transform-origin: bottom; }
+        }
+
+        /* ===== SECTION COMMON ===== */
+        section { padding: 5rem 1.5rem; }
+
+        .inner {
+            max-width: 880px;
+            margin: 0 auto;
+        }
+
+        .label {
+            font-size: 0.68rem;
+            letter-spacing: 0.3em;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 0.6rem;
+        }
+
+        .sec-title {
+            font-family: 'Noto Serif JP', serif;
+            font-size: clamp(1.35rem, 4vw, 1.9rem);
+            font-weight: 400;
+            color: var(--brown-900);
+            line-height: 1.5;
+            margin-bottom: 0.85rem;
+        }
+
+        .divider {
+            width: 36px;
+            height: 2px;
+            background: var(--brown-300);
+            margin-bottom: 2.5rem;
+        }
+
+        /* ===== CONCEPT ===== */
+        .concept { background: var(--beige-50); }
+
+        .concept-lead {
+            font-size: 0.95rem;
+            color: var(--brown-700);
+            line-height: 2.1;
+            margin-bottom: 3rem;
+            max-width: 520px;
+        }
+
+        .concept-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        @media (min-width: 560px) {
+            .concept-cards { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .c-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 20px var(--shadow);
+            transition: transform 0.25s;
+        }
+
+        .c-card:hover { transform: translateY(-4px); }
+
+        .c-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--beige-50);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+            font-size: 1.6rem;
+            border: 2px solid var(--brown-100);
+        }
+
+        .c-card h3 {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: var(--brown-700);
+            margin-bottom: 0.75rem;
+            line-height: 1.6;
+        }
+
+        .c-card p {
+            font-size: 0.82rem;
+            color: var(--brown-500);
+            line-height: 1.9;
+        }
+
+        /* ===== MENU ===== */
+        .menu { background: var(--cream); }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 560px) {
+            .menu-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .m-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 2px 20px var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .m-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 36px rgba(44, 26, 14, 0.12);
+        }
+
+        .m-img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .m-img.coffee {
+            background: linear-gradient(135deg, #4A2C17 0%, #7A4E32 40%, #A0785A 100%);
+        }
+        .m-img.cake {
+            background: linear-gradient(135deg, #C8A882 0%, #E0C8A8 50%, #F0DCC0 100%);
+        }
+        .m-img.toast {
+            background: linear-gradient(135deg, #C87840 0%, #E09850 40%, #F0C070 100%);
+        }
+
+        .m-rank {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            background: rgba(255,255,255,0.85);
+            color: var(--accent);
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            padding: 0.3rem 0.7rem;
+            border-radius: 100px;
+        }
+
+        .m-body { padding: 1.25rem 1.25rem 1.5rem; }
+
+        .m-name {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--brown-900);
+            margin-bottom: 0.6rem;
+            line-height: 1.5;
+        }
+
+        .m-desc {
+            font-size: 0.8rem;
+            color: var(--brown-500);
+            line-height: 1.85;
+            margin-bottom: 1rem;
+        }
+
+        .m-price {
+            font-size: 1.1rem;
+            color: var(--accent);
+            font-weight: 500;
+            letter-spacing: 0.05em;
+        }
+
+        /* ===== ATMOSPHERE ===== */
+        .atmosphere { background: var(--beige-50); }
+
+        .atm-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (min-width: 560px) {
+            .atm-grid {
+                grid-template-columns: 2fr 1fr 1fr;
+                grid-template-rows: auto auto;
+                gap: 1rem;
+            }
+        }
+
+        .atm-cell {
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .atm-cell:first-child {
+            grid-column: span 2;
+            aspect-ratio: 16/9;
+        }
+
+        @media (min-width: 560px) {
+            .atm-cell:first-child {
+                grid-column: 1;
+                grid-row: 1 / 3;
+                aspect-ratio: auto;
+                min-height: 260px;
+            }
+        }
+
+        .atm-cell:not(:first-child) {
+            aspect-ratio: 1;
+        }
+
+        .atm-cell.a1 { background: linear-gradient(135deg, #7A5038 0%, #B08060 100%); }
+        .atm-cell.a2 { background: linear-gradient(135deg, #C8B498 0%, #E0CCB0 100%); }
+        .atm-cell.a3 { background: linear-gradient(135deg, #A08060 0%, #C8A878 100%); }
+        .atm-cell.a4 { background: linear-gradient(135deg, #907060 0%, #B89078 100%); }
+
+        .atm-quote {
+            background: white;
+            border-radius: 14px;
+            padding: 1.75rem 2rem;
+            border-left: 3px solid var(--brown-300);
+            box-shadow: 0 2px 16px var(--shadow);
+        }
+
+        .atm-quote p {
+            font-family: 'Noto Serif JP', serif;
+            font-size: clamp(0.88rem, 2vw, 0.98rem);
+            color: var(--brown-700);
+            line-height: 2.1;
+            font-weight: 300;
+        }
+
+        /* ===== ACCESS ===== */
+        .access { background: var(--cream); }
+
+        .access-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 640px) {
+            .access-layout {
+                grid-template-columns: 1.1fr 1fr;
+                gap: 3rem;
+                align-items: start;
+            }
+        }
+
+        .access-map {
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, #C0B4A4 0%, #D4C8B8 50%, #C8BCA8 100%);
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            box-shadow: 0 2px 20px var(--shadow);
+        }
+
+        .access-map .map-pin { font-size: 3rem; }
+
+        .access-map span {
+            font-size: 0.75rem;
+            color: var(--brown-700);
+            letter-spacing: 0.1em;
+        }
+
+        .access-info h3 {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.05rem;
+            font-weight: 400;
+            color: var(--brown-900);
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--brown-100);
+            margin-bottom: 1.5rem;
+        }
+
+        .info-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .info-icon {
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            line-height: 1;
+            margin-top: 0.1rem;
+        }
+
+        .info-body dt {
+            font-size: 0.68rem;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 0.35rem;
+        }
+
+        .info-body dd {
+            font-size: 0.88rem;
+            color: var(--brown-900);
+            line-height: 1.85;
+        }
+
+        .info-body .note {
+            display: inline-block;
+            font-size: 0.75rem;
+            color: var(--brown-500);
+            margin-top: 0.25rem;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            background: linear-gradient(150deg, var(--brown-700) 0%, #3A2218 100%);
+            text-align: center;
+            padding: 6rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '☕';
+            position: absolute;
+            top: -1rem;
+            left: -2rem;
+            font-size: 12rem;
+            opacity: 0.04;
+            pointer-events: none;
+        }
+
+        .cta-section::after {
+            content: '🌿';
+            position: absolute;
+            bottom: -1rem;
+            right: -1rem;
+            font-size: 10rem;
+            opacity: 0.04;
+            pointer-events: none;
+        }
+
+        .cta-section .label { color: var(--brown-300); }
+
+        .cta-title {
+            font-family: 'Noto Serif JP', serif;
+            font-size: clamp(1.35rem, 4.5vw, 2rem);
+            font-weight: 300;
+            color: white;
+            line-height: 1.8;
+            margin-bottom: 1.25rem;
+        }
+
+        .cta-body {
+            font-size: 0.88rem;
+            color: var(--brown-300);
+            line-height: 2;
+            margin-bottom: 2.75rem;
+        }
+
+        .btn-white {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            color: var(--brown-700);
+            padding: 1.1rem 3rem;
+            border-radius: 100px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            letter-spacing: 0.1em;
+            transition: all 0.3s;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+        }
+
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 36px rgba(0,0,0,0.35);
+        }
+
+        .btn-white .arrow { transition: transform 0.3s; }
+        .btn-white:hover .arrow { transform: translateX(4px); }
+
+        .cta-note {
+            margin-top: 1.5rem;
+            font-size: 0.75rem;
+            color: var(--brown-300);
+            opacity: 0.6;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #1E0F08;
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.72rem;
+            color: var(--brown-500);
+            opacity: 0.5;
+            letter-spacing: 0.12em;
+        }
+
+        /* ===== FLOATING CTA ===== */
+        .float-btn {
+            position: fixed;
+            bottom: 1.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 90;
+            display: none;
+        }
+
+        @media (max-width: 559px) {
+            .float-btn { display: block; }
+        }
+
+        .float-btn a {
+            display: block;
+            background: var(--accent);
+            color: white;
+            padding: 0.9rem 2.25rem;
+            border-radius: 100px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            text-decoration: none;
+            letter-spacing: 0.08em;
+            box-shadow: 0 4px 24px rgba(184, 115, 81, 0.55);
+            white-space: nowrap;
+            transition: background 0.2s;
+        }
+
+        .float-btn a:hover { background: var(--accent-hover); }
+
+        /* ===== MODAL ===== */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(28, 14, 6, 0.7);
+            z-index: 200;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        @media (min-width: 560px) {
+            .overlay { align-items: center; }
+        }
+
+        .modal {
+            background: white;
+            border-radius: 24px 24px 0 0;
+            padding: 2rem 1.5rem 3rem;
+            width: 100%;
+            max-width: 480px;
+            position: relative;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            max-height: 90svh;
+            overflow-y: auto;
+        }
+
+        @media (min-width: 560px) {
+            .modal {
+                border-radius: 24px;
+                padding: 2.5rem;
+                transform: scale(0.92) translateY(0);
+                max-height: 92svh;
+            }
+            .overlay.open .modal { transform: scale(1) translateY(0); }
+        }
+
+        .overlay.open .modal { transform: translateY(0); }
+
+        .modal-handle {
+            width: 36px;
+            height: 4px;
+            background: var(--brown-100);
+            border-radius: 2px;
+            margin: 0 auto 2rem;
+        }
+
+        @media (min-width: 560px) { .modal-handle { display: none; } }
+
+        .modal-close {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            background: var(--beige-50);
+            border: 1px solid var(--brown-100);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--brown-700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .modal-close:hover { background: var(--brown-100); }
+
+        .modal-title {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--brown-900);
+            margin-bottom: 0.4rem;
+        }
+
+        .modal-sub {
+            font-size: 0.8rem;
+            color: var(--brown-500);
+            margin-bottom: 2rem;
+        }
+
+        .field {
+            margin-bottom: 1.1rem;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--brown-700);
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.05em;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid var(--brown-100);
+            border-radius: 10px;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.9rem;
+            color: var(--brown-900);
+            background: var(--beige-50);
+            outline: none;
+            transition: border-color 0.2s;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: var(--brown-300);
+            background: white;
+        }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 100px;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            letter-spacing: 0.12em;
+            transition: background 0.2s, transform 0.2s;
+            margin-top: 0.5rem;
+        }
+
+        .btn-submit:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .modal-success {
+            text-align: center;
+            padding: 2.5rem 1rem;
+        }
+
+        .success-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .success-title {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.15rem;
+            font-weight: 400;
+            color: var(--brown-900);
+            margin-bottom: 1rem;
+        }
+
+        .success-body {
+            font-size: 0.85rem;
+            color: var(--brown-500);
+            line-height: 2;
+            margin-bottom: 2rem;
+        }
+
+        .btn-close-modal {
+            background: var(--beige-50);
+            color: var(--brown-700);
+            border: 1.5px solid var(--brown-200);
+            padding: 0.75rem 2rem;
+            border-radius: 100px;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-close-modal:hover { background: var(--brown-100); }
+
+        /* img label */
+        .img-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.15em;
+            color: rgba(255,255,255,0.6);
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 300;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav">
+    <div class="nav-logo">
+        ひだまりカフェ
+        <small>HIDAMARI CAFÉ — HIROSHIMA</small>
+    </div>
+    <a href="#reserve" class="nav-reserve" onclick="openModal(event)">来店予約</a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-deco">☕</div>
+    <div class="hero-content">
+        <p class="hero-eyebrow">HIROSHIMA CAFÉ — 広島・本通り</p>
+        <h1 class="hero-title">
+            <span class="sub">今日は、じぶんのための時間を。</span>
+            <span class="main">ひとりで来て、<br>ゆっくり過ごす場所。</span>
+        </h1>
+        <p class="hero-body">
+            平日の昼下がり、木漏れ日の差し込む静かな席で<br>
+            コーヒーと一緒に、あなただけの時間を。
+        </p>
+        <a href="#reserve" class="btn-primary" onclick="openModal(event)">
+            来店予約をする
+            <span class="arrow">→</span>
+        </a>
+    </div>
+    <div class="hero-scroll">
+        <div class="scroll-bar"></div>
+        <span>SCROLL</span>
+    </div>
+</section>
+
+<!-- ===== CONCEPT ===== -->
+<section class="concept" id="concept">
+    <div class="inner">
+        <p class="label">OUR COMMITMENT</p>
+        <h2 class="sec-title">ひだまりカフェの、こだわり。</h2>
+        <div class="divider"></div>
+        <p class="concept-lead">
+            「一人で来ても、居心地がいい」を大切にしています。<br>
+            混みすぎず、うるさくなく、でもどこか温かい。<br>
+            そんな空間を、日々丁寧に整えています。
+        </p>
+        <div class="concept-cards">
+            <div class="c-card">
+                <div class="c-icon">🫘</div>
+                <h3>スペシャルティ<br>コーヒー</h3>
+                <p>産地にこだわったシングルオリジンを、毎朝店内で丁寧に焙煎。一杯ずつ、ハンドドリップでお出しします。</p>
+            </div>
+            <div class="c-card">
+                <div class="c-icon">🌿</div>
+                <h3>静かで落ち着く<br>席づくり</h3>
+                <p>広島産の無垢材を使ったテーブルと適度な席間隔。隣の話し声が気にならない、集中できる空間です。</p>
+            </div>
+            <div class="c-card">
+                <div class="c-icon">🍽️</div>
+                <h3>地元食材の<br>フードメニュー</h3>
+                <p>広島近郊の農家から直接仕入れた旬の野菜を使用。体にやさしい、軽めのランチもご用意しています。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section class="menu" id="menu">
+    <div class="inner">
+        <p class="label">POPULAR MENU</p>
+        <h2 class="sec-title">人気メニュー</h2>
+        <div class="divider"></div>
+        <div class="menu-grid">
+
+            <div class="m-card">
+                <div class="m-img coffee">
+                    <span class="m-rank">No.1 人気</span>
+                    ☕
+                </div>
+                <div class="m-body">
+                    <p class="m-name">ひだまりブレンド</p>
+                    <p class="m-desc">エチオピアとブラジルをブレンドした自家焙煎コーヒー。まろやかで飲みやすく、長居のお供に最適です。</p>
+                    <span class="m-price">¥680</span>
+                </div>
+            </div>
+
+            <div class="m-card">
+                <div class="m-img cake">
+                    <span class="m-rank">No.2 人気</span>
+                    🍰
+                </div>
+                <div class="m-body">
+                    <p class="m-name">焼きたてバスクチーズケーキ</p>
+                    <p class="m-desc">外はとろり、中はふんわり。毎日小ロットで焼き上げる、濃厚なチーズの風味が自慢の一品。</p>
+                    <span class="m-price">¥580</span>
+                </div>
+            </div>
+
+            <div class="m-card">
+                <div class="m-img toast">
+                    <span class="m-rank">No.3 人気</span>
+                    🍞
+                </div>
+                <div class="m-body">
+                    <p class="m-name">アボカドトースト プレート</p>
+                    <p class="m-desc">広島県産小麦の厚切りトーストに、熟成アボカドとスモークサーモン。軽めのランチにもおすすめ。</p>
+                    <span class="m-price">¥950</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===== ATMOSPHERE ===== -->
+<section class="atmosphere" id="atmosphere">
+    <div class="inner">
+        <p class="label">INTERIOR &amp; ATMOSPHERE</p>
+        <h2 class="sec-title">店内の雰囲気</h2>
+        <div class="divider"></div>
+        <div class="atm-grid">
+            <div class="atm-cell a1">🪵</div>
+            <div class="atm-cell a2">🌸</div>
+            <div class="atm-cell a3">📚</div>
+            <div class="atm-cell a4">🕯️</div>
+        </div>
+        <div class="atm-quote">
+            <p>
+                広島産の杉材をふんだんに使った内装は、<br>
+                訪れるたびに「ただいま」と思えるような温もり。<br><br>
+                読書に集中できるカウンター席、<br>
+                ゆっくり過ごせる窓際のソファ席など、<br>
+                ひとりのあなたのために選べる席をご用意しています。
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ACCESS ===== -->
+<section class="access" id="access">
+    <div class="inner">
+        <p class="label">ACCESS &amp; HOURS</p>
+        <h2 class="sec-title">アクセスと営業時間</h2>
+        <div class="divider"></div>
+        <div class="access-layout">
+            <div class="access-map">
+                <div class="map-pin">📍</div>
+                <span>地図プレースホルダー</span>
+                <span style="font-size:0.65rem; opacity:0.7;">（Google Maps を埋め込み予定）</span>
+            </div>
+            <div class="access-info">
+                <h3>ひだまりカフェ</h3>
+                <div class="info-row">
+                    <div class="info-icon">📍</div>
+                    <dl class="info-body">
+                        <dt>住所</dt>
+                        <dd>〒730-0011<br>広島県広島市中区基町○○番○号<br>広島電鉄「本通り駅」より徒歩3分</dd>
+                    </dl>
+                </div>
+                <div class="info-row">
+                    <div class="info-icon">🕐</div>
+                    <dl class="info-body">
+                        <dt>営業時間</dt>
+                        <dd>
+                            月・火・木・金　10:00 – 18:00<br>
+                            土・日・祝　　　10:00 – 19:00<br>
+                            <span class="note">※ ラストオーダーは閉店30分前</span>
+                        </dd>
+                    </dl>
+                </div>
+                <div class="info-row">
+                    <div class="info-icon">📅</div>
+                    <dl class="info-body">
+                        <dt>定休日</dt>
+                        <dd>毎週水曜日・第3火曜日</dd>
+                    </dl>
+                </div>
+                <div class="info-row">
+                    <div class="info-icon">📞</div>
+                    <dl class="info-body">
+                        <dt>お電話</dt>
+                        <dd>082-XXX-XXXX<br><span class="note">当日予約はお電話にてお気軽に</span></dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section" id="reserve">
+    <div class="inner">
+        <p class="label">RESERVATION</p>
+        <h2 class="cta-title">
+            あなたの「ゆっくりする時間」を<br>
+            とっておきます。
+        </h2>
+        <p class="cta-body">
+            平日のランチタイム（11:00〜14:00）は特に混み合います。<br>
+            ご予約いただくと、お好みの席をご用意します。
+        </p>
+        <a href="#" class="btn-white" onclick="openModal(event)">
+            来店予約をする（無料）
+            <span class="arrow">→</span>
+        </a>
+        <p class="cta-note">※ 当日のご予約は、お電話にてお問い合わせください</p>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <p>© 2024 ひだまりカフェ All Rights Reserved.</p>
+</footer>
+
+<!-- ===== FLOATING CTA (mobile only) ===== -->
+<div class="float-btn" id="floatBtn">
+    <a href="#reserve" onclick="openModal(event)">来店予約をする →</a>
+</div>
+
+<!-- ===== MODAL ===== -->
+<div class="overlay" id="overlay" onclick="bgClose(event)">
+    <div class="modal" id="modal">
+        <div class="modal-handle"></div>
+        <button class="modal-close" onclick="closeModal()" aria-label="閉じる">✕</button>
+        <div id="modalContent">
+            <h3 class="modal-title">来店予約</h3>
+            <p class="modal-sub">ご希望の日時とお席をご入力ください</p>
+            <form onsubmit="submitForm(event)">
+                <div class="field">
+                    <label>お名前 <span style="color:var(--accent)">*</span></label>
+                    <input type="text" placeholder="山田 花子" required>
+                </div>
+                <div class="field field-row">
+                    <div>
+                        <label>ご来店日 <span style="color:var(--accent)">*</span></label>
+                        <input type="date" required>
+                    </div>
+                    <div>
+                        <label>ご来店時間 <span style="color:var(--accent)">*</span></label>
+                        <select required>
+                            <option value="">選択</option>
+                            <option>10:00</option>
+                            <option>11:00</option>
+                            <option>12:00</option>
+                            <option>13:00</option>
+                            <option>14:00</option>
+                            <option>15:00</option>
+                            <option>16:00</option>
+                            <option>17:00</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>お席の希望</label>
+                    <select>
+                        <option value="">おまかせ</option>
+                        <option>カウンター席（読書・作業に集中したい）</option>
+                        <option>窓際ソファ席（ゆっくり過ごしたい）</option>
+                        <option>テーブル席</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>ご連絡先（メールまたは電話） <span style="color:var(--accent)">*</span></label>
+                    <input type="text" placeholder="example@mail.com" required>
+                </div>
+                <div class="field">
+                    <label>ご要望・ひとこと（任意）</label>
+                    <textarea rows="2" placeholder="アレルギーや特別なご要望があればお知らせください" style="resize:none;"></textarea>
+                </div>
+                <button type="submit" class="btn-submit">予約を確定する</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openModal(e) {
+        e.preventDefault();
+        document.getElementById('overlay').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        document.getElementById('overlay').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    function bgClose(e) {
+        if (e.target === document.getElementById('overlay')) closeModal();
+    }
+
+    function submitForm(e) {
+        e.preventDefault();
+        document.getElementById('modalContent').innerHTML = `
+            <div class="modal-success">
+                <div class="success-icon">✅</div>
+                <h3 class="success-title">予約を受け付けました</h3>
+                <p class="success-body">
+                    ご登録のご連絡先に確認をお送りします。<br>
+                    当日、スタッフが心を込めてご案内いたします。<br><br>
+                    ひだまりカフェでお会いできるのを<br>
+                    楽しみにしております。
+                </p>
+                <button class="btn-close-modal" onclick="closeModal()">閉じる</button>
+            </div>
+        `;
+    }
+
+    // Hide floating CTA when CTA section is visible
+    const ctaSection = document.getElementById('reserve');
+    const floatBtn = document.getElementById('floatBtn');
+    const io = new IntersectionObserver(([entry]) => {
+        floatBtn.style.display = entry.isIntersecting ? 'none' : 'block';
+    }, { threshold: 0.1 });
+    io.observe(ctaSection);
+</script>
+</body>
+</html>
